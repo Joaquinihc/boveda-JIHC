@@ -40,3 +40,4 @@ Facilitarle a Carlos Rojas (Marketing) una tabla de costos de adquisición en el
 
 ## Historial
 - 2026-11-26 · Creada desde Cowork con el resumen del canal de trabajo de acquisition costs (Joaquín en conversación)
+- 2026-11-30 · Pasada a Notion: [Costos de adquisición para Marketing (dwh_finance.acquisition_costs)](https://app.notion.com/p/428ab34c233b813880d7f397d9d4e1eb). Desde hoy se sigue allá; esta nota queda como archivo (Joaquín en conversación). Las dos subtareas de aquí ya estaban hechas (PR #552 mergeado; lectura de Carlos vía role_dwh_finance_readonly); en la tarjeta quedaron 3 ítems nuevos (migrar el dashboard de Carlos) y los pendientes menores

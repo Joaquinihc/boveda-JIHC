@@ -44,6 +44,7 @@ responsable: "[[Joaquín Herrera]]"
 - [Cierre de mes noviembre](https://app.notion.com/p/424ab34c233b8128bb92d968c8b00fcd) · In progress
 - [Pisar el P&L costos de API Keys, distribuir entre equipos](https://app.notion.com/p/3d6ab34c233b801599b2fcb1a686c710) · In progress
 - [Agregar P&L verticales a Board Book](https://app.notion.com/p/39dab34c233b80629d2de60f8c9ef019) · Blocked
+- [Costos de adquisición para Marketing (dwh_finance.acquisition_costs)](https://app.notion.com/p/428ab34c233b813880d7f397d9d4e1eb) · In progress (antes T-128; tabla publicada, falta que el dashboard de Carlos la lea)
 - Estado al 2026-11-26: cierre de noviembre en curso (CECOs desde noviembre y contabilización del ejecutivo de Reservo en México); en la tarjeta del cierre quedan puntos de octubre por revisar.
 
 ## Próximos pasos
