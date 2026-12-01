@@ -1,8 +1,8 @@
 ---
 type: metodologia
 temas: [odoo, evidence, definiciones, reportes, cierre-mensual]
-fuente: agendapro/finance-odoo-mcp (PRs #1006, #1010 y #1023; YAML cash_flow_management.yaml y payments_position.yaml) · agendapro-dashboards-evidence sources/dwh/finance/ · lectura del 2026-11-19
-actualizado: 2026-11-19
+fuente: agendapro/finance-odoo-mcp (PRs #1006, #1010 y #1023; YAML cash_flow_management.yaml y payments_position.yaml) · agendapro-dashboards-evidence sources/dwh/finance/ · lectura del 2026-11-19 · carga al DWH: finance-odoo-mcp PRs #1092 y #1098, agendapro-dbt-redshift PR #551, agendapro-dashboards-evidence PR #938, skill ~/.claude/skills/cargar-cash-flow-odoo (2026-12-01)
+actualizado: 2026-12-01
 ---
 
 # Cash flow en Odoo (v2) — estructura, mapa a Evidence y cómo reproducir
@@ -86,8 +86,23 @@ Scripts de la sesión del 19-nov (no versionados): `~/Documents/GitHub/_analisis
 - **Reservo en la planilla**: aparece desde sep-2026 y Evidence lo consolida desde oct-2026; en Odoo están todos los meses.
 - **`read_group` por XML-RPC** falla con `groupby` vacío: agrupar por `account_id`.
 
-## Carga al DWH (diseño al 26-nov-2026)
+## Carga al DWH (diseño al 26-nov-2026; lo vigente está en la sección siguiente)
 - **Cadena**: agente FP&A en el repo de Odoo, con la Rule 96 de Rafael Rodríguez → tarea programada en el Mac de Joaquín → Google Sheet «cash_flow_odoo» → «2026 DWH Loading» (IMPORTRANGE) → Airbyte → dbt → Evidence.
-- **Frecuencia (opción B)**: cada lunes recalcula el mes en curso y el anterior; la primera corrida del mes revisa todo el año y deja los cambios en la hoja «Pendientes» en vez de pisarlos. Horario propuesto 11:30.
+- **Frecuencia (opción B)**: cada lunes recalcula el mes en curso y el anterior; la primera corrida del mes revisa todo el año y deja los cambios en la hoja «Pendientes» en vez de pisarlos. Horario propuesto 11:30. *Quedó de lunes a viernes (ver abajo).*
 - **Trampa**: la Rule 96 falla si falta la tasa de cambio de la fecha (ej. 31-dic-2025 en México y Reservo México). Probar con dry-run antes de cargar.
-- Estado y pendientes en [[Cash flow en Odoo]].
+- Estado y pendientes: tarjeta de Notion [Cash flow en Odoo](https://app.notion.com/p/401ab34c233b80e59ec2d863538e559e). La nota [[Cash flow en Odoo]] es el archivo de la tarea hasta el 26-nov.
+
+## Carga al DWH en producción (desde el 30-nov-2026)
+- **Piezas**: Rule 96 (PR #1092) y agente diario Rule 97 `agents/fpa/agent_cash_flow_dwh` (PR #1098) en `agendapro/finance-odoo-mcp`, los dos mergeados el 30-nov por Nicolás; tabla `finance.cash_flow_odoo` en dbt (PR #551, 27-nov); página «Cash Flow» de Financial Performance con planilla y Odoo lado a lado (PR #938, 29-nov).
+- **Cómo corre**: launchd de lunes a viernes a las 11:30 en el Mac de Joaquín (`com.joaquinherrera.cargar-cash-flow-odoo`) → `~/.claude/skills/cargar-cash-flow-odoo/correr.sh` → `claude -p` con la skill `cargar-cash-flow-odoo` → agente Rule 97 → sube el `.xlsx` del agente a la hoja «cash_flow_odoo» (sin transcribir montos) → verifica la pestaña «Control» contra el archivo → recién ahí confirma. Si el Mac dormía a las 11:30, corre al despertar; sábado y domingo no corre.
+- **Qué se actualiza solo**: el mes en curso y el anterior. Si cambia un mes más viejo, el cambio queda en la pestaña «Pendientes»; Joaquín escribe «Aprobar» o «Rechazar» en la columna `decision` y la corrida siguiente lo aplica.
+- **Primera corrida de cada mes**: relee el año completo (revisión completa). Las demás reutilizan lo leído el mismo día si se relanzan.
+- **Si algo no cuadra**: no confirma, deja publicada la versión aceptada anterior y termina con `RESULTADO: FALLO <motivo>`.
+- **Mes en curso (decisión de Joaquín, 1-dic-2026)**: no se guarda una foto diaria; del mes en curso queda el acumulado a la fecha, que se reemplaza cada día.
+- **Dónde mirar**: log `~/Library/Logs/cargar-cash-flow-odoo/AAAA-MM-DD.log` (última línea `RESULTADO: OK <id>` o `RESULTADO: FALLO <motivo>`). Estado aceptado en `mcp-odoo-agendapro/exports/cash_flow_odoo/` (`aceptada.json`, `aceptada.xlsx` y `aceptada.anterior.json` de respaldo). Apagar, correr a mano y ver estado: `LEEME.md` de la skill.
+- **Primera corrida (30-nov)**: la de las 17:09 falló por permisos (ver trampas) y no publicó; la de las 17:42 salió OK: enero a noviembre publicados y «Control» cuadrado.
+
+**Trampas de la tarea**
+- **Inicio de sesión de la CLI**: la tarea usa el inicio de sesión normal de Claude Code, que vence en una fecha fija. Cuando vence, la corrida termina en `FALLO autenticación` hasta correr `claude auth login`. Un token de `claude setup-token` no sirve: con él no cargan los conectores de Google (probado el 30-nov con la CLI 2.1.332).
+- **Permisos de escritura en `claude -p`**: una regla `Write(ruta)` no la leen los controles de archivos; el permiso se da con `Edit(ruta)`. Además, un `Edit` negado a secas anula cualquier `Edit(ruta)` concedido. Eso hizo fallar la corrida de las 17:09 del 30-nov.
+- **Ruta de `claude`**: está en la carpeta de node de nvm; si cambia la versión de node, hay que actualizar `correr.sh` y el plist.
