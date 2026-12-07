@@ -1,5 +1,6 @@
 {
   "enabledCssSnippets": [
     "tablero-ancho"
-  ]
+  ],
+  "showRibbon": true
 }
