@@ -54,6 +54,8 @@ Antes de decir si un código mueve el EBITDA o solo el resultado, hay que mirar 
 - F1003 y F1004 (diferencia de cambio) van en Financial expenses desde el 5-nov-2026.
 - G4004 (cashback) y G4011 (otros ingresos) están los dos en Other Corporate, dentro del EBITDA. Mover algo entre ellos no cambia el EBITDA.
 - F1005 (revaluación del saldo intercompañía) va fuera del resultado neto desde el 9-nov-2026; su categoría en Mappings está por confirmar ([[20261105-01 Diferencia de cambio y cashback en el P&L Master 2026 (F1003, F1004 y G4004)]]).
+  - *Actualización 7-dic-2026:* F1003 y F1005 tienen categoría propia, «9- Intercompany balance revaluation», y ya no están en las pestañas P&L, ni siquiera en el Net income. Los registros siguen en Financials DB. Detalle en la tarjeta de Notion [Tipos de cambio y diferencia de cambio intercompañía](https://app.notion.com/p/431ab34c233b81e086a2ccd224207346).
+  - *Taxes:* la columna W (P&L) de Financials DB se calcula con VLOOKUP sobre la tabla H:I de Mappings, no con la columna E. Antes del 7-dic, H:I no tenía «Taxes», así que los impuestos quedaban con P&L `#N/A`.
 
 ## Antes de agregar lo que «falta», descartar que esté dos veces (10-nov-2026)
 Sale de la revisión de la página «Diferencias P&L Master vs Odoo 2026» ([[20261110-01 Diferencias P&L Master vs Odoo 2026 — qué aplicar]]). Que algo esté en Odoo y no en el Master no significa que falte en el Master. Hay tres casos en que agregarlo cuenta el gasto dos veces:
@@ -78,3 +80,11 @@ Sale de la revisión de la página «Diferencias P&L Master vs Odoo 2026» ([[20
 | Oct | 2026-11-03 18:54 |
 
 Que se haya registrado tarde explica la diferencia, pero no prueba que haya que agregarla: los tres casos de arriba se revisan igual.
+
+## Ajustes de ingresos registrados en Odoo: no se cargan (9-dic-2026)
+La Master toma el revenue del DWH, no de Odoo. Si Contabilidad corrige ingresos en Odoo, esa corrección no debe entrar a Financials DB, porque el ingreso que corrige nunca entró.
+
+- **Caso PayPal México (nov-2026):** el ingreso duplicado de la migración de cobros (RECLA/2026/03/0022, +1,19 M MXN) se creó el 18-nov con fecha 31-mar. Marzo ya estaba cerrado, así que nunca llegó a la Master. Su reversa (MISC/2026/11/0064) sí entró en noviembre: −54,4k USD con código F0001, en la cuenta 702.04.002, que no tiene código. Se borró de Financials DB el 7-dic con el OK de [[Pablo Lucero]].
+- **Queda una parte para diciembre:** MISC/2026/12/0009, +192.060 MXN (≈ USD 10k menos de resultado). Hay que excluirla de la carga de diciembre.
+- **Cómo detectarlo:** que la reversa no tenga un ingreso que la compense en la Master; una cuenta de ingresos sin código; un `create_date` posterior al cierre del mes de su `date` (ver la tabla de cierres de arriba).
+- **Pendiente con Contabilidad:** que los ajustes de ingresos lleven una marca para que la carga los excluya, y que avisen cuando registran un asiento con fecha de un mes cerrado.

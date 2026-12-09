@@ -18,3 +18,13 @@ actualizado: 2026-09-22
 
 > [!info] Fuente canónica
 > Esta ficha proviene de la skill `finance-metric-definitions` (construida desde `agendapro-dbt-redshift` y `agendapro-dashboards-evidence`). Ante cualquier duda, la skill y los repos son el árbitro. Solo metodología: nunca guardar cifras vivas aquí.
+
+## Cómo la calcula la P&L Master (9-dic-2026)
+La pestaña «P&L (current FX)» de la Master calcula su propia versión, distinta de la canónica en dos cosas:
+
+| Parte | Canónica | P&L Master |
+|---|---|---|
+| Crecimiento | MRR del mes contra el mismo mes del año anterior | Revenue del P&L del mes contra el mismo mes del año anterior |
+| Margen | EBITDA acumulado del año / revenue acumulado del año | EBITDA del mes / revenue del mes |
+
+Por eso las dos cifras no cuadran, y la de la Master se mueve más de un mes a otro. Si se reporta un Rule of 40, hay que decir cuál de las dos es.

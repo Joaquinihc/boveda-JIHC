@@ -19,6 +19,8 @@ metricas: ["[[MRR - ARR (MRR Total, ARR Total)]]", "[[Payback (Mensual)]]"]
 > **Costo:** tal como venía, el PR le sumaba ~57 s de CPU a cada corrida, y uno de sus tests volcaba ~1 GB a disco. Con el commit `388f0bfb`, que filtra a las suscripciones de la promo antes de los joins grandes, el output es idéntico y el extra baja a ~5 s.
 >
 > **Estado al 4-dic:** aprobado por Felipe Blanlot y con el CI en verde, pero sin merge por el freeze del cierre de noviembre (hasta ~9-dic). Antes del merge siguen abiertos dos puntos: el mes 4 (aparece un upgrade de 2/3 de la mensualidad desde ene-27) y la reexpresión de octubre y noviembre.
+>
+> **Estado al 9-dic:** mergeado el 4-dic (21:03 UTC) y verificado en producción; detalle en «Actualización 2026-12-09». El mes 4 queda como upgrade, sin etiqueta propia, por decisión de Joaquín. Octubre y noviembre quedaron reexpresados con la regla del PR, igual que el Flash enviado. Pendiente fuera de dbt: el Payback de Evidence.
 
 ## Método
 - **Revisión:** leí el diff del PR y probé sus supuestos con SELECT en Redshift (MCP `agendapro-dwh` y `redshift_connector`, profile `redshift-finance`).
@@ -91,8 +93,50 @@ Hoy ninguna suscripción de la promo tiene una de esas variantes.
 - **Output idéntico:** 719.990 filas, 0 distintas. El join completo del test da 256 filas, con el mismo hash.
 - **La mayor palanca de costo está fuera del PR:** expandir el JSON de addons (`addons_with_catalog`) se lleva ~59 s de los ~70 s de CPU del breakdown, y ya pasaba antes del PR. Se puede bajar en un PR aparte.
 
+## Actualización 2026-12-09
+
+### Merge y verificación
+- **Merge:** el 4-dic a las 21:03 UTC (commit `f26adc43`). El mes 4 queda como upgrade, sin etiqueta propia, por decisión de Joaquín (4-dic).
+- **Tests:** los 3 `assert_mrr_promo_nx1_*` dan 0 filas sobre producción (SELECT del 9-dic).
+- **`dwh.mrr`, compañías de la promo:** octubre 1.446 USD y 79 locales; noviembre 1.637 USD y 93; diciembre (en curso) 1.812 USD y 94.
+- **Churn:** el único churn de noviembre entre esas compañías es real (601609, cancelada el 3-nov).
+- **Limpieza:** worktree borrado el 9-dic.
+
+### El Payback de Evidence cuenta la promo dos veces
+**Cómo se arma el Payback del Board Book** (`pages/finance/board-book/index.md`):
+- **Denominador:** (New MRR neto del primer mes pagado + descuento del mes 0) × margen bruto, más el término de Payments.
+  - New MRR neto = `mrr_saas` + `mrr_ai` del primer mes (`sources/dwh/finance/mbr_new_mrr_payback.sql`).
+  - Descuento del mes 0 = `disc_m0`, de `mbr_discount_amount`.
+  - Sumarle el descuento del mes 0 al neto busca reconstruir el New MRR bruto, a precio de lista.
+- **Numerador:** costos de adquisición más todos los descuentos de la ventana [mes 0, +2] de las altas.
+  - `mbr_discount_amount` lee los descuentos de las **facturas**, de cupones que no son `forever` y duran 3 meses o menos.
+  - Se suman en el mes de la factura.
+
+**Qué pasa con el 3x1:**
+- El mes 0 se paga completo, así que su factura no trae descuento.
+- Los meses 2 y 3 salen como facturas con 100 % de descuento sobre lo que cubre el cupón, y esas dos mensualidades entran al numerador como costo de adquisición.
+- Con el #565, el New MRR del mes 0 ya entra a un tercio de la base, y el bruto no se reconstruye porque la factura del mes 0 no trae descuento.
+- Resultado: los dos meses gratis pesan dos veces. Una vez como costo en el numerador y otra como MRR que falta en el denominador.
+- No hay revenue contado dos veces. El error va en contra: el Payback del 3x1 sale peor de lo que corresponde.
+- Antes del #565 era peor todavía: el New MRR del mes 0 era 0 en la mayoría, y los descuentos igual entraban al numerador.
+
+**Cifras al 9-dic** (todas las altas con el cupón, en USD al tipo de cambio promedio del mes; consulta `GitHub/_analisis/2026-12-promo-3x1-mrr/09_payback_new_mrr_y_descuentos_3x1.sql`):
+
+| Cohorte | Altas | New MRR en el denominador | Descuento 1X3 mes 0 | Mes +1 | Mes +2 |
+|---|---|---|---|---|---|
+| Octubre | 76 | 1.437 | 57 (1 cliente) | 3.283 (59 clientes, facturas de noviembre) | 627 (11 clientes, diciembre parcial) |
+| Noviembre | 14 | 208 | — | 49 (1 cliente, diciembre parcial) | — |
+
+**A precio de lista**, la base mensual de la cohorte de octubre ronda los 4,1k USD: es el upgrade estimado de enero, 2,7k, más el tercio ya registrado. El denominador tiene ~1,4k. Al numerador entran ~3,3k en noviembre y otro tanto en diciembre.
+
+**Opciones** (decisión P2, de Pablo):
+- **A. Sacar el cupón 1X3 de `mbr_discount_amount`.** El numerador deja de sumar los meses gratis y el denominador queda en un tercio. Trata a esas altas como si pagaran un tercio para siempre, así que subestima su MRR de largo plazo.
+- **B. Completar el bruto (recomendada).** Se suman al New MRR del mes 0 los 2/3 de la base que el reparto dejó fuera y se mantienen los descuentos en el numerador.
+  - Es lo mismo que la metodología hace con cualquier otro cupón: MRR a precio de lista y lo regalado como costo de adquisición.
+  - Para un 3x1, esos 2/3 equivalen a un tercio de los descuentos 1X3 de la ventana; también se pueden sacar de la base que calcula el breakdown.
+
 ## Caveats
-- **Mes 4 sin etiqueta.** Desde ene-27 el fin de la promo aparece como un upgrade de 2/3 de la mensualidad; Felipe Blanlot lo advirtió al aprobar. Si no se etiqueta, infla los upgrades y el NRR.
+- **Mes 4 sin etiqueta.** Desde ene-27 el fin de la promo aparece como un upgrade de 2/3 de la mensualidad; Felipe Blanlot lo advirtió al aprobar. Si no se etiqueta, infla los upgrades y el NRR. Decisión de Joaquín (4-dic): no se etiqueta.
 - **Se reexpresan meses cerrados:**
   - 10 suscripciones pagaron en octubre y recibieron el cupón en noviembre: su ventana pasa a partir en octubre.
   - 2 suscripciones pagaron el 30-oct y el 30-nov y recibieron el cupón en diciembre: noviembre les baja a un tercio.

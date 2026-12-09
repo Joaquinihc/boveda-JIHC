@@ -21,8 +21,8 @@ responsable: "[[Joaquín Herrera]]"
 - Estado al 2026-10-08: con la del directorio de CX (@M4: cuentas, cobros, meses 0 a 4) son cuatro. CX tiene además su activación de onboarding y comisiones (umbral por nicho y tamaño + 2 ciclos) y su graduación.
 
 ## Tablero (Notion)
-- [Definición de activación](https://app.notion.com/p/424ab34c233b81608892ef308d7e5309) · Not started
-- Estado al 2026-11-26: sin avance desde el 7-oct; el siguiente paso es mergear el PR 415 de dbt y verificarlo.
+- [Activación v2: 20 reservas por prestador (B2B3)](https://app.notion.com/p/431ab34c233b8125afa5fdec5d1d3140) · In progress
+- 2026-12-09: la tarjeta «Definición de activación» se borró (PR 415 mergeado el 19-oct); sus pendientes abiertos de la v1 quedaron al final de la tarjeta nueva.
 
 ## Próximos pasos
 Las acciones viven en las tareas del proyecto (lista abajo). La principal es [[Arreglar definición de activación]].
