@@ -57,3 +57,16 @@ where l.fecha_primer_ganado_utc >= '2026-01-01';
 - Los ganados pasan del embudo «Ventas» a «Clientes: Onboarding / Vigentes / Riesgo Alto». Para conversión por cohorte hay que sumar esos embudos (lectura sin confirmar con Christopher).
 - Las fechas de calificado y demo existen solo desde abr-2026. `canal` siempre viene lleno en los ganados («Nueva sede» = sucursal nueva de una cadena). `cantidad_profesionales` viene en 0 o vacío en la mayoría de los B2B3: no sirve para B2B2.
 - Campos con datos personales (url, gclid, razón de pérdida): usarlos solo agregados.
+
+## 2026-12-09 · Tablas de dbt en `reservo`
+Las construye dbt encima de `staging.stg_reservo__*`. Corren con el flujo `run-dbt-reservo-redshift`, que toma los modelos por su ruta (`models/*/reservo`); los nombres en dbt llevan el prefijo `reservo_`. `reservo` es el esquema de producción: no correr `dbt run --target redshift` a mano. El usuario `finance_dbt_user` no puede leer este esquema. Cómo se usan en Evidence: [[Reservo en Evidence — semilla xlsx, merchants, revenue y consolidación]].
+
+| Tabla | PR | Grano | Columnas clave |
+|---|---|---|---|
+| `reservo.subscription_mrr` | dbt #571 (4-dic) | cuenta (`client_id`) × mes | `mrr_list`, `discount_factor`, `mrr` (= lista × factor), `discount_type`, `is_chain_covered` (sucursal cubierta por su cadena, MRR 0), `is_first_month_paying`, `plan_name`, `segment` (plan del mes), `currency_code`, `mrr_usd` / `mrr_usd_constant` / `mrr_usd_budget_2026`, `month_status`, `data_through` |
+| `reservo.mrr_ai` | dbt #566 (3-dic) | cadena (`chain_id`) × mes, desde ago-25 | `mrr_vambe` (revenue share neto), `mrr_prisma`, `mrr`, `companies_vambe` / `companies_prisma` (Prisma solo con valor > 0: en 0 son pruebas, Pablo Saintard 27-nov), `vertical`, `macro_niche`, las mismas bases USD; misma forma que `dwh.mrr_ai` |
+| `reservo.client_attributes` | dbt #566 (3-dic) | cuenta | `industry` (rubro), `vertical` y `macro_niche` (mapeo de rubro elegido por Joaquín el 2-dic, falta validarlo para reportar por vertical), primer y actual segmento, `ever_paid`, `first_paying_date` |
+
+- Cuidado: `subscription_mrr.mrr` incluye Prisma. Para separar software de IA hay que restar `mrr_ai.mrr_prisma`, como hacen el Flash y el Board Book.
+- `mrr_ai` no tiene fila de feb-26, porque la planilla de Vambe no trae ese mes. Nov-26 de Vambe es una estimación de FP&A (1-dic) hasta que llegue el archivo real.
+- La tabla anterior, `reservo.reservo_mrr` (pagos aplanados), sigue existiendo, pero no sirve para el stock.
