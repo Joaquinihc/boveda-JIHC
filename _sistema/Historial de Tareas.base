@@ -1,0 +1,58 @@
+filters:
+  and:
+    - type == "tarea"
+    - file.inFolder("Tareas")
+views:
+  - type: table
+    name: Todas
+    order:
+      - id
+      - file.name
+      - estado
+      - proyecto
+      - creado
+      - file.mtime
+    sort:
+      - property: id
+        direction: DESC
+  - type: table
+    name: Hechas
+    filters:
+      and:
+        - estado == "hecho"
+    order:
+      - id
+      - file.name
+      - proyecto
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+  - type: table
+    name: Abiertas al cierre (26-nov-2026)
+    filters:
+      and:
+        - estado != "hecho"
+        - estado != "descartada"
+    order:
+      - id
+      - file.name
+      - estado
+      - proyecto
+      - creado
+    sort:
+      - property: id
+        direction: ASC
+  - type: table
+    name: Descartadas
+    filters:
+      and:
+        - estado == "descartada"
+    order:
+      - id
+      - file.name
+      - proyecto
+      - creado
+    sort:
+      - property: id
+        direction: DESC

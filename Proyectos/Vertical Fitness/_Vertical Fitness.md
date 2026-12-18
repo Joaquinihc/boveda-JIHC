@@ -4,6 +4,7 @@ estado: activo
 temas: [fitness, activacion, bookings]
 inicio: 2026
 responsable: "[[Joaquín Herrera]]"
+estado_al: 2026-09-23
 ---
 
 # Vertical Fitness
@@ -16,6 +17,10 @@ responsable: "[[Joaquín Herrera]]"
 - CECO propio: se cree que Fitness será vertical en ~3 meses; decisión pendiente con Pablo (riesgo sueldos visibles).
 - Tareas Notion: Activation con fitness, Fitness dashboard, Bookings fitness, Nicho Centro Deportivo.
 
+## Tablero (Notion)
+- Sin tarjeta conocida en Notion (el Contexto nombra tareas de Notion que no se pudieron verificar).
+- Estado al 2026-09-23 (último registrado en la bóveda): ver Contexto. Estado actual pendiente de confirmación.
+
 ## Próximos pasos
 - [ ] Definir metodología de activación (4º mes activo, booking semanal) y alinear con la propuesta existente.
 - [ ] Ejecutar modelos de enrollments y validar.
@@ -24,7 +29,7 @@ responsable: "[[Joaquín Herrera]]"
 Los análisis viven en esta carpeta con ID de fecha (`YYYYMMDD-NN Título`). Las reuniones relacionadas se linkean desde `Reuniones/` vía frontmatter `proyectos:`.
 
 
-## Tareas de este proyecto
+## Tareas de este proyecto (archivo de Obsidian, hasta el 26-nov-2026)
 ```base
 filters:
   and:

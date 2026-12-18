@@ -4,6 +4,7 @@ estado: activo
 temas: [pnl, centros-de-costo, odoo, board]
 inicio: 2026
 responsable: "[[Joaquín Herrera]]"
+estado_al: 2026-12-09
 ---
 
 # P&L y Centros de Costo

@@ -4,6 +4,7 @@ estado: activo
 temas: [okrs, reporting]
 inicio: 2026
 responsable: "[[Joaquín Herrera]]"
+estado_al: 2026-12-14
 notion: https://app.notion.com/321ab34c233b80cdafdad8b83fa163dc
 ---
 
@@ -23,7 +24,7 @@ notion: https://app.notion.com/321ab34c233b80cdafdad8b83fa163dc
 
 ## Tablero (Notion)
 - [OKR](https://app.notion.com/p/321ab34c233b80cdafdad8b83fa163dc) · To Review
-- Estado al 2026-11-26: en revisión; valores de octubre cargados en «KR Mensual 2026» el 17-nov.
+- Estado al 2026-12-14: valores de noviembre cargados en la planilla (los 15 KRs que faltaban, al 11-dic); desde el 14-dic Claude carga la planilla con la skill `actualizar-okr`, con OK previo. KR1.5 sigue abierto (con o sin carrusel). Fuente: memoria de Claude Code (10–14 dic); estado de la tarjeta pendiente de confirmación en Notion.
 
 ## Próximos pasos
 - [ ] Actualización manual de KRs pendientes (Miguel, Alan).

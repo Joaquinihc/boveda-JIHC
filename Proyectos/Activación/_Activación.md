@@ -4,6 +4,7 @@ estado: activo
 temas: [activacion, definiciones, evidence, dwh]
 inicio: 2026-09-28
 responsable: "[[Joaquín Herrera]]"
+estado_al: 2026-12-14
 ---
 
 # Activación
@@ -22,10 +23,11 @@ responsable: "[[Joaquín Herrera]]"
 
 ## Tablero (Notion)
 - [Activación v2: 20 reservas por prestador (B2B3)](https://app.notion.com/p/431ab34c233b8125afa5fdec5d1d3140) · In progress
+- Estado al 2026-12-14: Pablo Lucero aprobó la «activación por prestador» como definición paralela (no reemplaza la oficial); dbt #590 y Evidence #1008 mergeados. Sigue abierta la decisión de llevarla a graduación y churn. Fuente: memoria de Claude Code (14-dic); estado de la tarjeta pendiente de confirmación en Notion.
 - 2026-12-09: la tarjeta «Definición de activación» se borró (PR 415 mergeado el 19-oct); sus pendientes abiertos de la v1 quedaron al final de la tarjeta nueva.
 
 ## Próximos pasos
-Las acciones viven en las tareas del proyecto (lista abajo). La principal es [[Arreglar definición de activación]].
+Los pendientes viven en la tarjeta de Notion. La tarea histórica [[Arreglar definición de activación]] está en el archivo de `Tareas/`.
 
 ## Referencias
 - Definiciones y fuentes: [[Activación — fuentes y definiciones vigentes]] · queries: [[SQL — Activación (importadas y puente Evidence vs dbt)]].

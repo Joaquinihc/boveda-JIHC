@@ -4,6 +4,7 @@ estado: activo
 temas: [mdr, adquisicion, retencion, cupones]
 inicio: 2026
 responsable: "[[Joaquín Herrera]]"
+estado_al: 2026-11-26
 ---
 
 # MDR AE Change
@@ -15,7 +16,7 @@ responsable: "[[Joaquín Herrera]]"
 - Pedido por Rob; presentación compartida con Matías, Julio y Carlos.
 
 ## Tablero (Notion)
-- Sin tarjeta en Notion: el análisis está sin movimiento desde el 23-sep y no se pasó al tablero (T-064 queda en el archivo de `Tareas/`). Si se retoma, se crea la tarjeta ese día. (2026-11-26)
+- Estado al 2026-11-26: sin tarjeta en Notion; el análisis está sin movimiento desde el 23-sep y no se pasó al tablero (T-064 queda en el archivo de `Tareas/`). Si se retoma, se crea la tarjeta ese día.
 
 ## Próximos pasos
 - [ ] Refinar: reconversiones, atribución al último lead, desagregado por canal y vertical.

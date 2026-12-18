@@ -4,6 +4,7 @@ estado: activo
 temas: [churn, graduacion, retencion]
 inicio: 2026
 responsable: "[[Joaquín Herrera]]"
+estado_al: 2026-11-26
 ---
 
 # Churn y Graduación

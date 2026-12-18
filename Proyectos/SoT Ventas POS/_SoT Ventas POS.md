@@ -4,6 +4,7 @@ estado: activo
 temas: [pos, payments, ventas, sot]
 inicio: 2026
 responsable: "[[Joaquín Herrera]]"
+estado_al: 2026-11-26
 ---
 
 # SoT Ventas POS

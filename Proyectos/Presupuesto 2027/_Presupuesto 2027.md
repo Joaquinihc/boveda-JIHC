@@ -4,6 +4,7 @@ estado: activo
 temas: [presupuesto, forecast]
 inicio: 2026
 responsable: "[[Joaquín Herrera]]"
+estado_al: 2026-12-17
 notion: https://app.notion.com/3c0ab34c233b8061ad3bec2783d94a5b
 ---
 
@@ -16,7 +17,13 @@ notion: https://app.notion.com/3c0ab34c233b8061ad3bec2783d94a5b
 - Convergencia de las dos métricas de venta POS al estándar definitivo ocurre en este presupuesto.
 - Metodologías de apoyo: [[Metodología Forecasting (general)]], [[Metodología Forecasting MTD]], [[Metodología ISI (índice estacional intra-mes)]].
 
+## Tablero (Notion)
+- [Tarjeta del presupuesto 2027](https://app.notion.com/3c0ab34c233b8061ad3bec2783d94a5b) · Status pendiente de confirmación (enlace tomado de la propiedad `notion:` de este hub).
+- Estado al 2026-12-17: Joaquín revisó el skill v2.2 del presupuesto (10 hallazgos); siete decisiones esperan a Pablo Lucero y el cierre con Julio está previsto para el 21-dic. Fuente: memoria de Claude Code (17-dic) y export de Duet (18-dic); confirmar en Notion.
+
 ## Próximos pasos
+> Pasos escritos en septiembre; posiblemente superados (pendiente de confirmación).
+
 - [ ] Definir calendario e insumos por área (septiembre).
 - [ ] Modelar curva de activación y churn de Payments.
 
@@ -24,7 +31,7 @@ notion: https://app.notion.com/3c0ab34c233b8061ad3bec2783d94a5b
 Los análisis viven en esta carpeta con ID de fecha (`YYYYMMDD-NN Título`). Las reuniones relacionadas se linkean desde `Reuniones/` vía frontmatter `proyectos:`.
 
 
-## Tareas de este proyecto
+## Tareas de este proyecto (archivo de Obsidian, hasta el 26-nov-2026)
 ```base
 filters:
   and:

@@ -4,6 +4,7 @@ estado: activo
 temas: [margenes, pnl, unit-economics]
 inicio: 2026
 responsable: "[[Joaquín Herrera]]"
+estado_al: 2026-12-11
 notion: https://app.notion.com/3d6ab34c233b805091dde8c188a8591e
 ---
 
@@ -24,7 +25,7 @@ notion: https://app.notion.com/3d6ab34c233b805091dde8c188a8591e
 
 ## Tablero (Notion)
 - [Análisis margen por cliente y por producto](https://app.notion.com/p/3d6ab34c233b805091dde8c188a8591e) · In progress
-- Estado al 2026-11-26: versión 1 en producción desde el 20-nov (PR #521 de dbt); el tablero que la lee está en revisión (PR #918).
+- Estado al 2026-12-11: el rediseño (Evidence #994 y dbt #589) se mergeó el 11-dic; el desglose (#995) quedó en borrador hasta la corrida de dbt. Fuente: memoria de Claude Code (11-dic); estado de la tarjeta pendiente de confirmación en Notion. Antes (26-nov): versión 1 en producción desde el 20-nov (PR #521 de dbt).
 
 ## Próximos pasos
 - [ ] Simplificar el diseño de modelos dbt y mandar PR.

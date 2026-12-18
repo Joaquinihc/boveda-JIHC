@@ -4,6 +4,7 @@ estado: activo
 temas: [waterfall, revenue, otc]
 inicio: 2026
 responsable: "[[Joaquín Herrera]]"
+estado_al: 2026-12-18
 notion: https://app.notion.com/394ab34c233b8097bd53f205989384b4
 ---
 
@@ -20,7 +21,7 @@ notion: https://app.notion.com/394ab34c233b8097bd53f205989384b4
 
 ## Tablero (Notion)
 - [Waterfall One time charges](https://app.notion.com/p/394ab34c233b8097bd53f205989384b4) · In progress
-- Estado al 2026-11-26: en curso; lo último fue el FP&A Weekly del 20-oct (analizar los casos más comunes, 80–90 %).
+- Estado al 2026-12-18: el cobro único de IA (reconocimiento directo y repartido) está en el PR dbt #606, en borrador y paralelo al #596; ya se decidió agregar columnas en los 4 waterfalls (W1) y falta elegir la variante del reparto y validarla con Pablo Lucero. Fuente: memoria de Claude Code (17–18 dic); que este frente sea el de esta tarjeta está pendiente de confirmación.
 
 ## Próximos pasos
 - [ ] Implementar OTC separado del MRR en la tabla del Waterfall.
