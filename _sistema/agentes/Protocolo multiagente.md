@@ -25,10 +25,10 @@ Quien ejecuta no aprueba su propio trabajo. Si ejecutor y supervisor serían el 
 | 5. Revisión crítica (abogado del diablo) | El que propone | El que intenta refutar | La revisión usa la lista «intenta refutar» de `revisar-trabajo` y debe proponer al menos una lectura alternativa |
 
 ## 3. Identificadores
-- **Traspaso**: `TR-AAAAMMDD-HHMM-<AG>` (fecha y hora de creación, hora de Chile). `AG` es `CL` (Claude), `GK` (Grok Bot) o `JH` (si lo inicia Joaquín).
+- **Traspaso**: `TR-AAAAMMDD-HHMMSS-<AG>-<xxxx>`: fecha y hora de creación con segundos (hora de Chile), código del agente (`CL` Claude, `GK` Grok Bot, `JH` si lo inicia Joaquín) y 4 caracteres hexadecimales al azar (`0-9a-f`). Ejemplo: `TR-20261218-153012-CL-a3f9`.
 - **Revisión**: el id del traspaso con `-R1` o `-R2`.
-- **Archivos**: `_sistema/traspasos/TR-20261218-1432-CL <tema corto>.md` y `_sistema/traspasos/TR-20261218-1432-CL-R1 revisión GK.md`.
-- **Sin choques**: dos agentes nunca comparten código; el mismo agente no crea dos traspasos en el mismo minuto (si pasara, suma un minuto). No hace falta un asignador central ni consultar la bóveda para crear un id, así que Grok puede crearlo sin acceso. Nadie renumera.
+- **Archivos**: `_sistema/traspasos/TR-20261218-153012-CL-a3f9 <tema corto>.md` y `_sistema/traspasos/TR-20261218-153012-CL-a3f9-R1 revisión GK.md`.
+- **Sin choques**: el código separa a los agentes y los segundos más el sufijo al azar separan dos sesiones del mismo agente. **Comprobación de existencia**: quien guarda la nota en la bóveda busca el id en `_sistema/traspasos/` antes de crearla; si ya existe, genera otro sufijo (si el id lo creó Grok, Claude no lo cambia: pide un sufijo nuevo). Grok puede crear ids sin acceso a la bóveda. Nadie renumera ni renombra ids existentes; los creados con el formato anterior (`TR-AAAAMMDD-HHMM-<AG>`) siguen válidos.
 
 ## 4. Ciclo de un traspaso
 1. **Encargo**: Joaquín define la pregunta, el modo, el ejecutor y el supervisor.

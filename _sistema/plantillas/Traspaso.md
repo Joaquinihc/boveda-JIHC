@@ -1,6 +1,6 @@
 ---
 type: traspaso
-id: TR-AAAAMMDD-HHMM-AG
+id: TR-AAAAMMDD-HHMMSS-AG-xxxx
 proyecto:
 modo:
 ejecutor:

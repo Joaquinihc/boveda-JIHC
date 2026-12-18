@@ -228,6 +228,8 @@ A partir del día 8-9 del mes, el método lineal ya tiene suficiente masa de dat
 | 16 en adelante | Lineal (error < 8%, ISI no agrega valor significativo) |
 
 ---
+- 2026-12-18 · Implementación en Evidence (PR 822, 15-oct-2026): las páginas SaaS vs Budget y AI vs Budget de `/finance/waterfall/` proyectan el mes en curso con este principio, por componente. La proyección es el acumulado a la fecha ÷ la fracción del mes que se suele alcanzar a ese día, con una curva empírica de 6 meses; New de SaaS usa la curva de pace del funnel. Back-test del PR, MAPE del total al día 10: SaaS churn graduado 8 %, churn onboarding 7 %, new 9 %; IA new MRR 31 % y churn MRR 46 %. Por eso IA muestra un aviso de baja confianza hasta el día 20, en línea con el σ alto de IA de arriba. El PR descartó el método aditivo de `/finance/revenue-forecast` porque en el back-test sub-proyectaba el churn entre 30 y 60 %; al 15-oct esa página lo seguía usando. Fuente: [[PR 822 — waterfall family with SaaS and AI vs Budget pages]]
+
 
 ## Limitaciones del método ISI
 

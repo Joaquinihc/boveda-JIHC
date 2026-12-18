@@ -24,9 +24,9 @@ El "% de desasignación" del tablero (**9,6–9,8% mes en curso, 7,6% último ce
 | **Otros LATAM** (fuera de MX/CL/AR/CO) | 42 de ~52 sin owner (1–5 ago) | ❌ (no rutean al ISR core) |
 | Leads **en ventana de asignación** (<48h) | 2 de los 13 (creados el mismo día del corte) | ❌ todavía |
 | Eco del **incidente del workflow 1–3 ago** (ya revertido) | 164 leads el 03-ago, reasignados | ❌ (foto vieja: el snapshot corre con lag) |
-| **Leads reales sin asignar** | **1** (Meli Rosales, AR — ya posteada a #leads-sin-asignar) | ✅ |
+| **Leads reales sin asignar** | **1** (un prospecto de AR — ya posteado a #leads-sin-asignar) | ✅ |
 
-**Desasignación real de agosto en los 4 países core: 1 lead.** Verificado contacto por contacto contra el estado vivo de HubSpot (sección 2, IDs en sección 6).
+**Desasignación real de agosto en los 4 países core: 1 lead.** Verificado contacto por contacto contra el estado vivo de HubSpot (sección 2, casos en sección 6).
 
 ---
 
@@ -81,7 +81,7 @@ FROM dwh.hubspot_contacts hc
 WHERE hc.id IN (/* contact_ids de Q1 */);
 ```
 
-**Resultado agosto (1–6):** 13 sin dueño en los 4 países core → **8 pruebas confirmadas** (emilio+ar2/ar3/col1/col2@agendapro, fernandoherrera@, andressureda@, alanortiz+lppilates@, diego.romero.v13+agendapro@gmail). Las fechas calzan con los tests del equipo post-incidente del workflow (§2.4).
+**Resultado agosto (1–6):** 13 sin dueño en los 4 países core → **8 pruebas confirmadas** (emilio+ar2/ar3/col1/col2@agendapro, fernandoherrera@, andressureda@, alanortiz+lppilates@, [correo retirado]). Las fechas calzan con los tests del equipo post-incidente del workflow (§2.4).
 
 **Resultado julio Chile (mismo método):** 41 sin dueño de 279 leads B2B3 = 14,7% según el tablero → **30 de los 41 son pruebas internas**. Los 11 reales dan **3,9%** de desasignación.
 
@@ -167,7 +167,7 @@ Contacto llena form real después    →  original source NO cambia
 - **A · Status quo + caso a caso** *(recomendada por volumen)*: mantener la exclusión; el canal #leads-sin-asignar alertea los OFFLINE B2B3 y se evalúa uno por uno.
 - **B · Rescate estrecho por latest source (solo atribución)**: **alcance duro — aplica exclusivamente cuando `original source ∈ {OFFLINE, vacío/null}`**; un original real nunca se pisa. Dentro de ese universo, contar el lead cuando `latest` trae señal de campaña/form real, bucketeado por latest, con blacklist explícita de internos (`form-ventas`, `ventas-landing-cuenta`) y `quick_add`/`signup` como posibles a evaluar. ⚠️ Un rescate amplio por "latest ≠ OFFLINE" importaría forms internos al conteo. Requiere tocar all_channels, gap_analysis y Evidence a la vez.
 - **C · Fix upstream**: campo custom `fuente_efectiva` estampado por workflow con el latest del **primer form real** — sin pelear contra el original. Dashboards leen `COALESCE(fuente_efectiva, original)`. Más robusto; requiere ops.
-- **D · Parche de asignación (urgente, independiente de atribución)**: contacto con original OFFLINE/vacío + form real + MQL **debe rutear** (caso Danays, §6).
+- **D · Parche de asignación (urgente, independiente de atribución)**: contacto con original OFFLINE/vacío + form real + MQL **debe rutear** (caso testigo de Colombia, §6).
 
 ## 5 · Problemática de fondo B: race condition en la asignación
 
@@ -189,9 +189,9 @@ Llega el lead → WF de asignación dispara YA → original source todavía vac�
 
 ## 6 · Casos testigo (accionables hoy)
 
-**Meli Rosales** — `meliiirosales16@gmail.com` (contact `239543610993`) · Argentina · salón de belleza · **6-15 empleados** · Social Media · creada 08-03. Real, quedó en lifecycle `lead` sin llegar a MQL → nunca ruteó. **Ya posteada a #leads-sin-asignar (06-ago) para asignación manual.**
+**[nombre retirado]** — [correo retirado] (contact [id retirado]) · Argentina · [datos del negocio retirados] · Social Media · creada 08-03. Real, quedó en lifecycle `lead` sin llegar a MQL → nunca ruteó. **Ya posteada a #leads-sin-asignar (06-ago) para asignación manual.**
 
-**Danays Banda** — `bandadanays991@gmail.com` (contact `236994035476`) · Colombia · manicure_pedicure · 3-5 · Creada por Intercom (169804) el 07-22 → llenó **lead ad de Meta** ("colombia - estetica - lead ad - saas") → llegó a **MQL** → **sin owner desde hace 2 semanas**. No cuenta como Paid Social en ningún dashboard y nadie la trabaja. Es el caso que motiva las soluciones B/C/D del §4.
+**[nombre retirado]** — [correo retirado] (contact [id retirado]) · Colombia · [datos del negocio retirados] · Creada por Intercom (169804) el 07-22 → llenó **lead ad de Meta** ("colombia - estetica - lead ad - saas") → llegó a **MQL** → **sin owner desde hace 2 semanas**. No cuenta como Paid Social en ningún dashboard y nadie la trabaja. Es el caso que motiva las soluciones B/C/D del §4.
 
 Los 13 sin-dueño de agosto, con veredicto contacto por contacto, están en `~/Downloads/leads-sin-owner-agosto-2026.md`.
 
@@ -254,3 +254,5 @@ LEFT JOIN dwh.hubspot_contacts hc ON hc.id = s.contact_id
 GROUP BY 1;
 -- Resultado 2026-08-06: interno/test 30 · externo real 11
 ```
+
+> Tratada el 2026-12-18 por sensibilidad (AGENTS.md § 10): se retiraron datos de personas. La versión anterior queda en el historial y en los respaldos locales.

@@ -57,6 +57,9 @@ where l.fecha_primer_ganado_utc >= '2026-01-01';
 - Los ganados pasan del embudo «Ventas» a «Clientes: Onboarding / Vigentes / Riesgo Alto». Para conversión por cohorte hay que sumar esos embudos (lectura sin confirmar con Christopher).
 - Las fechas de calificado y demo existen solo desde abr-2026. `canal` siempre viene lleno en los ganados («Nueva sede» = sucursal nueva de una cadena). `cantidad_profesionales` viene en 0 o vacío en la mayoría de los B2B3: no sirve para B2B2.
 - Campos con datos personales (url, gclid, razón de pérdida): usarlos solo agregados.
+- 2026-12-18 · Israel Gutiérrez cuenta los leads solo con `embudo = 'Ventas'`. Por eso su conteo queda bajo la suma de los embudos «Ventas» y «Clientes» descrita arriba. Fuente: [[Claude Code — fact_lead de Reservo y catálogo de métricas del grupo]]
+- 2026-12-18 · Detalle (cifras al 2026-11-19 del embudo de la cohorte sep-26 y de los New Merchants por canal entre abr y oct 2026): [[Claude Code — fact_lead de Reservo y catálogo de métricas del grupo]]
+
 
 ## 2026-12-09 · Tablas de dbt en `reservo`
 Las construye dbt encima de `staging.stg_reservo__*`. Corren con el flujo `run-dbt-reservo-redshift`, que toma los modelos por su ruta (`models/*/reservo`); los nombres en dbt llevan el prefijo `reservo_`. `reservo` es el esquema de producción: no correr `dbt run --target redshift` a mano. El usuario `finance_dbt_user` no puede leer este esquema. Cómo se usan en Evidence: [[Reservo en Evidence — semilla xlsx, merchants, revenue y consolidación]].

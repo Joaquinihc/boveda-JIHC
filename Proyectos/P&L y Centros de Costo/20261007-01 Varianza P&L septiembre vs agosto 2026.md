@@ -41,7 +41,7 @@ Página publicada (versión completa, con detalle por línea y respuestas a la r
 | Finiquitos y bonos de Sales de agosto que no se repiten | +31,0 |
 | Eventos (Brand México 13,0 + evento 18-sep Chile 9,9) | −22,9 |
 | Diferencia de cambio contable (Colombia, Argentina) | −11,9 |
-| Payroll Product Argentina (finiquito 23,7 MM ARS) | −12,2 |
+| Payroll Product Argentina (finiquito; [monto individual en moneda local retirado]) | −12,2 |
 | IMSS México (patrón bimestral) | −11,6 |
 | Provisión de vacaciones Chile | −8,5 |
 | Asesorías legales, contables y de auditoría | +8,0 |
@@ -65,3 +65,5 @@ Página publicada (versión completa, con detalle por línea y respuestas a la r
 - El desglose de payroll por concepto existe recién desde agosto 2026; la provisión de vacaciones de Chile tiene dos meses de historia.
 - Calidad de datos de la planilla (detalle en Notion): finiquito AR como sueldo; eventos de México en G1006 Google Ads (inflaría Paid Search MX +55% en Marketing Spend y board book); G4004 (diferencias de cambio) dentro del EBITDA; Taxes `#N/A` sin sección (−30,3k ago, −6,7k sep); códigos duplicados en Mappings, ver [[Claude Code — Códigos G repetidos en la Master del P&L]].
 - Acciones sugeridas a contabilidad (en Notion, decisiones de otros): facturas OEL/DEMERGE de México, ajuste de la Provisión Haulmer contra factura, provisión Stripe MX de 150.000 MXN a ajustar en octubre, posible doble cobro de CodeRabbit (1.710 = 2 × 855), Chargebee 6.267 (overage o cambio de plan), IMSS provisionado mensual, provisión de auditoría (ver con [[Nicolás Astudillo]]). Octubre: mes completo de las 10 altas de Expansion.
+
+> Tratada el 2026-12-18 por sensibilidad (AGENTS.md § 10): se retiraron datos de personas. La versión anterior queda en el historial y en los respaldos locales.

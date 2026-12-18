@@ -17,6 +17,8 @@ estado_al: 2026-11-26
 - Escenarios discutidos el 1-sep: B implementado primero; C (anti-zombies) pendiente de evaluar si la diferencia justifica la complejidad.
 - Metodología base: [[Metodología Churn B2B3]].
 - 2026-10-08 · CX ya filtra `status='cancelled'` en el churn involuntario; Evidence queda 7 logos abajo en sep (542 vs 549) hasta el fix → [[20261008-01 Ajustes de churn en Evidence pedidos por CX (Pablo Santa Inés)]].
+- 2026-12-18 · Aclaración (decisión del 16-sep-2026): la medición publicada **no** usa la regla móvil de la primera línea. Para no cambiar la historia ya reportada a inversionistas ni el Budget 2026, `change_category` / `is_graduated` de los waterfalls SaaS y Software volvieron a la definición inicial (activación + marca de journey). La definición alineada con CX (journey **o** ruta objetiva: activación 20/40/100, 4.º mes activo y pagado en `dwh.mrr` y un mes con reservas en sus 4 semanas desde el 4.º pago) recoge la regla móvil. Va en paralelo como `change_category_v2` / `is_graduated_v2` y es la base del Budget 2027. Las dos se comparan en `/finance/graduation` de Evidence (PR 758). Detalle en [[Metodología Churn B2B3]] § Categorias de cambio disponibles. Fuente: [[Slack — Graduación, medición publicada vuelve a la definición inicial y la nueva va en paralelo (v2)]]
+
 
 ## Tablero (Notion)
 - [Churn — correcciones y análisis](https://app.notion.com/p/424ab34c233b818c8b39fa11be05852d) · Not started

@@ -519,3 +519,9 @@ where month >= '202301'
 group by 1, 2
 having sum(fee_usd_m) > 1;
 ```
+
+### Trampas (consolidado el 2026-12-18)
+- **El take rate del mes en curso puede salir negativo.** Mientras el día no termina de procesarse, `dwh.company_sales_months` ya tiene cargados los costos pero todavía no los fees. Por eso el TR (fee − cost) del mes en curso puede salir negativo sin que la consulta tenga un error.
+- **Lo de Haulmer cobrado por la App ya está contado.** Las transacciones de Haulmer (ProPay) cobradas por la App de AgendaPro entran por la pasarela sin esperar el archivo de Haulmer. Si falta la carga de Haulmer de un día, no hay que estimar como si faltaran todas las transacciones de ese día: falta solo lo que no pasó por la App.
+- **El día 1 puede faltar la carga de Haulmer del último día del mes.** El 1-oct-2026, por falta de recursos y por concurrencia, Airbyte no alcanzó a traerla y el cierre de Payments se atrasó. Antes de dar como oficiales el fee y el TR, hay que revisar la última fecha cargada con la consulta «Conciliación al último día del mes» de esta nota.
+Fuente: [[Slack — Payments septiembre, fee y TR oficiales de Chile tras la carga de Haulmer del 30-sep]]

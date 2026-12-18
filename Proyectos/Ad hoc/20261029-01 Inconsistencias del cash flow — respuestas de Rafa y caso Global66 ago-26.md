@@ -82,3 +82,6 @@ Decisiones pendientes:
 - Los 6,0 M del 6-ago: la convención explica el patrón, pero su pata en Bice no aparece ni en la planilla ni en Odoo según la respuesta verificada; queda sin cerrar.
 
 Relacionado: [[Slack — Inconsistencias históricas del cash flow vs Odoo (ene-23 a sep-26)]] · [[Cash flow — estructura nueva vs formato Causal]] · [[Revisar con Nicolás Astudillo inconsistencias entre cashflow y balance sheet]].
+
+- 2026-12-18 · Hoja «Auxiliar» de la planilla de tesorería (21-oct, Rafael Rodríguez): Rafa agregó Shinkansen (MX) a su QUERY, con lo que quedó resuelta la diferencia de tipo de cambio de ago-26 (detalle en [[Cash flow — estructura nueva vs formato Causal]]). También indicó que las cuentas de USA no hace falta agregarlas a esa hoja porque son cuentas en USD. Pidió anotar ambos puntos en la planilla de inconsistencias. Los permalinks del 21-oct y del hilo del 19-oct están en la nota de origen. Fuente: [[Slack — Cash flow, los períodos cerrados no se corrigen (traspasos Chile ago-26)]]
+- 2026-12-18 · Detalle (permalinks y cifras al 2026-10-19; incluye el permalink del listado del 8-oct enviado a Rafa y el saldo de PayU Perú de abr-23 del ítem #2): [[Slack — Inconsistencias históricas del cash flow vs Odoo (ene-23 a sep-26)]]

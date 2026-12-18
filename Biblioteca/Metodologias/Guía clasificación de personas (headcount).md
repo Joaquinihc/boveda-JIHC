@@ -249,3 +249,15 @@ Matriz alineada a las cuentas **ya existentes en Odoo** (verificado 2026-07-06: 
 ---
 
 *Generado 2026-07-06 sobre el headcount activo de junio 2026 (176 personas). Los casos REVISAR detectados están en `exports/headcount_classification_2026-06.xlsx`.*
+### Instructivo de CECO para Payroll en BUK (consolidado el 2026-12-18)
+- 22–23-oct-2026: la revisión mensual de «Clasificación del personal» de octubre encontró seis personas con CECO mal asignado en BUK. Los errores fueron códigos de otra función, códigos inexistentes, códigos «HQ» a secas y soporte cargado como onboarding. People los corrigió en BUK el 23-oct.
+- Causa de fondo: Payroll asigna el código ORG-FUNC-BU directamente en BUK, sin instructivo. Esta guía le sirve a Finanzas para derivar las tres dimensiones, no a quien carga en BUK.
+- El instructivo para Payroll es la skill compartida `clasificacion-ceco-personas` (repo `agendapro-skills`). Trae un script que revisa un export de BUK y se probó contra sep y oct-2026. Sus reglas:
+  - el equipo sale de la división, la función del cargo y el alcance es HQ o país;
+  - hay un catálogo cerrado de códigos válidos, cada uno con su cuenta contable;
+  - las excepciones llevan condición y fecha de término;
+  - por privacidad, evitar códigos con una sola persona, sin prohibirlo.
+- Condición propuesta: todo código nuevo o excepción pasa por Finanzas. Al 23-oct faltaba el visto bueno de [[Pablo Lucero]] antes de entregárselo a Payroll; la nota de origen no registra si se dio.
+
+Fuente: [[Slack — Reglas de asignación de centros de costo en BUK (instructivo para Payroll)]]
+

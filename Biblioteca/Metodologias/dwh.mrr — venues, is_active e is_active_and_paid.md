@@ -36,3 +36,24 @@ Los dos flags tienen lógica distinta y ninguno es subconjunto del otro:
 - Si se quiere contar sucursales pagando con cortesías incluidas: `venues_active_and_paid`.
 
 Relacionado: [[Total Merchants (EOM stock)]], [[New Merchants (nuevas altas)]], [[20261022-01 New Merchants board book vs new del waterfall software]].
+
+## Cambios que mueven meses cerrados (consolidado el 2026-12-18)
+Cambios de modelo que reescribieron meses ya reportados. Antes de comparar contra una cifra enviada antes de la fecha de merge, revisar esta lista.
+
+### Promo 3x1: altas con MRR 0 cuentan como New (agendapro-dbt PR 478, mergeado el 9-nov-2026, solo Redshift)
+- La promo 3x1 de oct-2026 aplica un cupón del 100 % (`1X3-SAAS-MES2Y3-FREE`) en los dos meses que siguen al primer pago, así que el MRR de Chargebee queda en 0. Antes, `first_active_month` exigía MRR > 0, y esas compañías no entraban a `dwh.mrr` ni al gate de New Merchants del Board Book (`is_first_month_paying`).
+- Ahora `first_active_month` es el primer mes con MRR > 0 **o** con la suscripción pagada y activa (la misma condición que `is_active_and_paid`, sin cuentas de prueba). `is_active` sigue siendo MRR > 0, así que **el stock de merchants y el churn no cambian**.
+- Cuando termina el cupón y el MRR pasa a > 0 sin cancelación, el mes se clasifica `upgrade`, no `reactivation`.
+- Efecto declarado en el PR: entran 87 compañías a `dwh.mrr` y 112 adelantan su mes `new`. Venues B2B3 de New Merchants del Board Book: oct-26 pasa de 471 a 533, ene-26 suma 2 y feb-26 suma 1.
+- Efectos aguas abajo que el PR dejó por revisar:
+  - El payback de Evidence (`mbr_new_mrr_payback`) toma el MRR del mes `is_first_month_paying`, así que quedan cohortes con new MRR 0.
+  - Las cohortes NRR (`nrr`, `nrr_cohorts`) asignan esas 112 compañías a una cohorte anterior con MRR inicial 0.
+
+### Suscripciones borradas en Chargebee (agendapro-dbt PR 467, mergeado el 12-nov-2026)
+- `staging.stg_chargebee__subscriptions_monthly` arrastraba el último snapshot sin mirar `deleted`. Una suscripción borrada seguía viva y, por el dedup, tapaba a la real: churn en el mes equivocado y downgrades falsos. Ahora el modelo corta en el borrado, filtra `not coalesce(deleted, false)` antes del dedup y tiene dos tests singulares. Postgres (`master`) no tiene el modelo.
+- Joaquín lo aprobó el 9-nov, con la condición de no mergear antes del 11-nov para que calzara el Board Book ya enviado.
+- Rebuild histórico con `lookback=71` el 12-nov, sin `--full-refresh` para no botar la vista `dwh.chargebee_subscriptions_snapshot_addons`. Llegó a `dwh.mrr` y a los waterfalls el 13-nov.
+- Efecto estimado en el PR: oct-26, mes ya cerrado, +1.548 USD de MRR (+0,17 %, 19 empresas).
+- Pendiente según DWH al 13-nov: sacar del staging 80 suscripciones de prueba de ene-2021. Las 3 fuentes de Evidence que leen el staging directo pierden ~192 customers al mes.
+
+Fuente: [[PR 478 — count paid-and-active companies with zero MRR in dwh.mrr]] · [[Slack — Chargebee, el mensual deja de arrastrar suscripciones borradas (agendapro-dbt 467) y mueve dwh.mrr de meses cerrados]]

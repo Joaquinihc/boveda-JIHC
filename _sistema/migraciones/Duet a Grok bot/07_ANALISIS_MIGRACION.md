@@ -12,10 +12,10 @@ Hecho por Claude Code el 18-dic-2026 sobre los documentos 01 a 06 de esta carpet
 | Revisión del tablero (C1) y weekly con Pablo (C2) | Canales de Duet, sin rutina | **Grok**, el weekly dentro de la revisión de los lunes | Misma fuente y mismo tablero |
 | Seguimiento de hilos de Reservo (C3) | Canal de Duet | **Grok** (seguimiento) · **Claude** (investigación en DWH y repos) | Separar seguir de analizar |
 | Práctica de Finanzas (C4) | Canal de Duet | **Grok** solo fechas y menciones · CVs y evaluaciones fuera de Grok y de la bóveda | Es información confidencial de personas |
-| Seguimiento del cierre (C5) | Canal de Duet, valores sin llenar | **Decisión de Joaquín** | Faltan la hora y los nombres; mezcla seguimiento con análisis |
+| Seguimiento del cierre (C5) | Canal de Duet, valores sin llenar | **Grok** (sección «Cierre» del brief mientras la tarjeta de cierre no esté en Done) · análisis en **Claude** | Decidido el 18-dic |
 | Revisión del P&L (C6) | Canal de Duet | **Claude** | Trabajo analítico con archivos |
 | Clasificación de CECOs (C7) | Canal de Duet | **Claude** | DWH y datos de nómina |
-| Monitor del job de cash flow (C8) | Canal de Duet | **Claude** (el job) · aviso: **decisión de Joaquín** | Los logs están en el Mac; ni Duet ni Grok los leen |
+| Monitor del job de cash flow (C8) | Canal de Duet | **Claude** (el job). El aviso de fallo debe salir del propio proceso de carga (cambio pendiente); Grok no infiere el resultado | Decidido el 18-dic; los logs están en el Mac |
 | Revisiones diarias COBEC y RIELA (R3, R4) | Claude Code | **Claude**, terminan solas después del 25-dic | Usan el DWH; temporales |
 | Reuniones → bóveda (R6) | Claude, mar y vie | **Claude**, único proceso | Decisión del 18-dic: una sola destilación |
 | Mantenimiento mensual (R5) | Claude, día 1 | **Claude** | Archivos locales |
@@ -44,7 +44,7 @@ Hecho por Claude Code el 18-dic-2026 sobre los documentos 01 a 06 de esta carpet
 | 06, R6 | «Revisar conmigo» si Grok también resume reuniones | Un solo proceso | Decidido el 18-dic: solo la tarea Reuniones de Claude |
 | 06, R10 | Consolidar con `sync-tareas` | Excluida | Eliminar |
 | 02, C4 | «Si llega un CV, hazme un resumen» | `AGENTS.md` § 10: confidencial de personas | Eliminado de `GROK.md` |
-| 02, R1 vs R2 | El brief corre todos los días; los avisos, de lunes a viernes | — | Fines de semana: decisión pendiente (pregunta abierta desde el 6-dic) |
+| 02, R1 vs R2 | El brief corre todos los días; los avisos, de lunes a viernes | — | Decidido el 18-dic: sin briefings ni seguimientos ordinarios en fines de semana ni feriados laborales de Chile |
 | 03 § 1.2 | Formato de tarjeta con «Pendientes y decisiones con Pablo» | Skill `registro-tareas-tablero` | Rige la skill; la duda queda anotada en `Preferencias de trabajo.md` |
 | 05 § 1 | «Estoy migrando el tablero a Notion» | Migrado el 26-nov | Obsoleta |
 
@@ -77,7 +77,7 @@ Procedimientos recurrentes del doc 05 § 4 sin nota propia: Flash Revenue mensua
 Reuniones → bóveda · Mantenimiento mensual · `guardar-en-boveda` y `recuperar-contexto` · carga diaria del cash flow de Odoo · revisiones COBEC y RIELA hasta el 25-dic · revisión del P&L y del cierre · clasificación de CECOs y nómina · PRs de dbt y Evidence · carga de la planilla de OKR · costos de API keys · puente del EBITDA del mes · ejecución o supervisión de traspasos con acceso a datos.
 
 ## 7. Paquete mínimo de contexto para Grok Bot
-Se pega en este orden (detalle en `GROK.md` § 1):
+Desde el 18-dic se pega un solo documento generado: `_sistema/agentes/GROK_ONBOARDING.md` (se regenera con `python3 _sistema/agentes/generar_grok_onboarding.py`). Contiene, sin duplicados:
 1. `GROK.md`, secciones 1 a 6 (~6 KB)
 2. `_sistema/agentes/Contexto profesional.md` (~7 KB)
 3. `_sistema/agentes/Preferencias de trabajo.md` (~6 KB)
@@ -87,10 +87,10 @@ Se pega en este orden (detalle en `GROK.md` § 1):
 
 ## 8. Pasos para Joaquín, en orden
 1. Revisar en Grok la memoria ya importada contra los § 2 y 3, y confirmar sus conectores (correo, calendario, Slack, Notion).
-2. Pegar el paquete del § 7.
+2. Pegar `_sistema/agentes/GROK_ONBOARDING.md` (§ 7).
 3. Una semana hábil en paralelo con Duet (la semana del 21-dic tiene poco volumen; quizá convenga extenderla).
 4. Llevar a Notion los compromisos del doc 04 y cerrar o mover las 8 tareas abiertas de Duet (las que vencen el 21 y el 22-dic, antes).
 5. Apagar el brief y los check-ins de Duet y archivar sus canales.
-6. Decidir C5 (cierre), C8 (aviso del cash flow) y los fines de semana.
+6. ~~Decidir C5, C8 y fines de semana~~: decidido el 18-dic (ver § 1 y § 3). Queda pendiente que el proceso de carga del cash flow avise sus propios fallos.
 7. Guardar las decisiones del § 4 con `guardar-en-boveda`.
 8. Archivar esta carpeta.

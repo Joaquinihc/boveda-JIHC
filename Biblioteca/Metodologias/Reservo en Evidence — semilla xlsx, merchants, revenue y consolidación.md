@@ -36,6 +36,8 @@ Nunca se commitean filas por cliente; el script aborta si los montos locales no 
 - **Revenue** = caja reconocida linealmente: cada pago se reparte 1/n en los meses que cubre, empezando en el mes del pago (no en el día: queda ~1 % anual bajo nuestra regla diaria). Es revenue, **nunca MRR** (no hay historia de planes). `monto` ya viene con cupones y descuentos. IVA: Chile neto; Argentina y Colombia monto final sin IVA; México +16 % solo con factura (verificado: el xlsx los trae netos). Falta el revenue share de Vambe (factura aparte).
 - **FX**: montos en moneda local convertidos en la página con `dwh.exchange_rates_monthly` (`sources/dwh/common/`), en las tres bases del selector (current, constant, budget 2026). No usar los USD del xlsx (spot del día de la corrida para toda la historia).
 - **Mes en curso**: la corrida incluye el mes de la fecha de corrida como `partial`; las tablas MoM/YoY usan el último mes cerrado.
+- 2026-12-18 · Detalle (permalinks y cifras al 2026-10-30; hilo del 28-oct con Christopher Lagos y estado enviado a Pablo Lucero el 29-oct, ambos anteriores a estas definiciones): [[Slack — Reservo en el Board Book, revenue base caja (IVA por país) y merchants por sucursal según cadena]]
+
 
 ## Consolidación (decisión del 3-nov-2026)
 - Los gráficos de grupo suman Reservo **solo desde octubre de 2026** (mes de la adquisición): bloque `reservo_consolidation` (`DATE '2026-10-01'`) y vistas `_cons` en ambas páginas; línea punteada «Reservo consolidated» en los gráficos del grupo.

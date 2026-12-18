@@ -57,6 +57,21 @@ Esta tabla es un modelo dbt ubicado en `models/marts/revenue/revenue_waterfall_s
 | `reactivation` | Reactivacion de suscripcion cancelada/pausada |
 | `upgrade` | Aumento de MRR |
 | `downgrade` | Reduccion de MRR |
+### Serie publicada (inicial) y `_v2` de graduación (consolidado el 2026-12-18)
+Desde el 16-sep-2026 (agendapro-dbt PR 384, rama Redshift), los waterfalls SaaS y Software publican dos clasificaciones de graduación:
+
+| Columnas | Definición | Uso |
+|---|---|---|
+| `change_category` / `is_graduated` | **Inicial**: activación del segmento + marca de journey (`graduation_date_via_journey`) | **Serie publicada**: la leen los tableros, se reportó a inversionistas y es la base del Budget 2026 |
+| `change_category_v2` / `is_graduated_v2` | Alineada con CX (`software_graduation_date`): journey **o** ruta objetiva (PR 376) | Se mide en paralelo y es la base del Budget 2027. El sufijo `_v2` es provisorio |
+
+- Las dos solo difieren en cómo se reparte el churn entre `churn_graduado` y `churn_onboarding`, y 4 tests lo cuidan. La v2 contiene a la inicial: un churn solo puede pasar de onboarding a graduado, nunca al revés.
+- Fechas por compañía: `dwh.int_company_activation_status`.
+- Dónde se comparan: en la página `/finance/graduation` de Evidence (PR 758, 23-sep-2026), sobre `dwh.revenue_waterfall_software`. Mide Software MRR (sin add-ons de IA), así que queda bajo el MRR del registro de Notion, que se mide sobre `revenue_waterfall_saas`. Ojo: esa página segmenta con `first_customer_segment_2`, y el churn tracker (`/general/churn-tracker/`), con `first_sub_segment2`.
+- Registro de la decisión: Notion «[Cambio definición Graduación compañías](https://app.notion.com/p/agendapro/Cambio-definici-n-Graduaci-n-compa-as-3d5ab34c233b80e784e3df78395fe00c)».
+
+Fuente: [[PR 384 — publish two graduation classifications side by side (initial + CX-aligned v2)]] · [[PR 758 — graduation report comparing initial vs v2 definitions]]
+
 
 ### Componentes del churn neto
 
@@ -200,6 +215,14 @@ El modelo dbt esta en `models/agendapro/flags_and_attributes/company_attribute_v
 > **Importante**: No usar `sector_group` de `revenue_waterfall_software` para verticales. Esa columna usa una clasificacion legacy distinta. Siempre usar `dwh.company_attribute_vertical`.
 
 ---
+### Overrides de ruteo y clasificador IA (consolidado el 2026-12-18)
+- **Overrides de ruteo**: PR 505 en Redshift y su gemelo 506 en Postgres, los dos mergeados el 18-nov-2026. Las filas de `macro_niche_override` con `overrides_lexicon = false` asignan la compañía a la vertical que la vende y la atiende, sin corregir su tipo de negocio. Según el PR, el override cambia la vertical de la compañía en **todas las métricas** (merchants, SaaS, Payments, IA) y en **toda su historia**, no solo desde la fecha del cambio. Por eso cada lote reescribe series por vertical que ya se reportaron.
+- Primer lote: 23 compañías, 18 a Beauty y 5 a Health Non-doctors, acordadas con las verticales en #vertical-business-units-ai (16–17 nov). Al 18-nov el modelo tenía 183 filas (183 `company_id`), con los mismos pares en Redshift y Postgres.
+- **El clasificador IA no carga desde el 25-mar-2026.** El workflow de n8n «Classify Companies Macro Niche Using AI» (`external_ai.company_macro_niche_ai`) se detuvo porque `external_ai_user` perdió el permiso de lectura sobre `merchants_segments` y, en Redshift, también sobre `stg_agendapro__services` y `stg_agendapro__bookings`. Probablemente pasó cuando dbt recreó esas tablas. Mientras no cargue, las compañías nuevas caen a HubSpot o al sector declarado.
+- Arreglo acordado con DWH el 16-nov: que dbt vuelva a dar el permiso en cada corrida. Ese arreglo no recupera las ~10.600 compañías saltadas, porque el workflow solo toma las que pagaron por primera vez hace exactamente 90 días. Esas compañías necesitan un backfill aparte, con costo en OpenAI. Al 16-nov, la tabla del clasificador tenía ~1.180 compañías menos en Redshift que en Postgres. No hay confirmación de que la corrida del 16-nov haya clasificado.
+
+Fuente: [[PR 505 — macro niche overrides for 23 companies (Redshift)]] · [[Slack — Clasificador IA de macro nicho (n8n) no carga desde marzo por permisos perdidos; ~10.600 empresas sin clasificar]]
+
 
 ## 6. Pais
 

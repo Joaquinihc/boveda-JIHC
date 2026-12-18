@@ -11,7 +11,7 @@ metricas: ["[[Lead]]"]
 
 **Fuente:** `dwh.int_hubspot_leads_flat` (universo del tablero Evidence "Asignación de Leads" de Pablo Lucero: `effective_owner_id IS NULL`, B2B3+ por `numemployees`, mes por `recent_conversion_date`). Emails en texto plano resueltos vía `dwh.hubspot_contacts`. Corte: 2026-08-06.
 
-**Veredicto general:** 13 contactos sin owner en los 4 países core. **8 son pruebas internas confirmadas**, 2 creados hoy (dentro de la ventana normal de asignación), 2 sin resolver por lag del sync DWH, y **solo 1 es un lead real accionable → Meli Rosales (Argentina)**, enviado a #leads-sin-asignar.
+**Veredicto general:** 13 contactos sin owner en los 4 países core. **8 son pruebas internas confirmadas**, 2 creados hoy (dentro de la ventana normal de asignación), 2 sin resolver por lag del sync DWH, y **solo 1 es un lead real accionable → un prospecto de Argentina**, enviado a #leads-sin-asignar.
 
 ---
 
@@ -19,7 +19,7 @@ metricas: ["[[Lead]]"]
 
 | Contact ID | Email | Nombre | Rubro | Empleados | Source | Creado | Veredicto |
 |---|---|---|---|---|---|---|---|
-| 239432051805 | diego.romero.v13+agendapro@gmail.com | Diego Romero | barbería | 3-5 | Direct | 08-02 | 🧪 Prueba |
+| 239432051805 | [correo retirado] | Diego Romero | barbería | 3-5 | Direct | 08-02 | 🧪 Prueba |
 | 228563967373 | *(email sin sincronizar en DWH)* | — | centro de estética | 3-5 | Direct | 08-03 | ❓ Sin resolver (patrón = prueba) |
 | 239657708693 | fernandoherrera@agendapro.com | Fernando Herrera | salón de belleza | 6-15 | Paid Search | 08-03 | 🧪 Prueba |
 | 239646289465 | andressureda@agendapro.com | Andrés Sureda | barbería | 3-5 | Paid Search | 08-04 | 🧪 Prueba |
@@ -46,7 +46,7 @@ Nota: acá no aparece rubro "otro" porque el universo del tablero ya lo excluye.
 
 | Contact ID | Email | Nombre | Rubro | Empleados | Source | Creado | Veredicto |
 |---|---|---|---|---|---|---|---|
-| 239543610993 | meliiirosales16@gmail.com | Meli Rosales | salón de belleza | **6-15** | Social Media | 08-03 | ⚠️ **LEAD REAL — asignar** (3 días en lifecycle `lead`, nunca llegó a MQL) |
+| [id retirado] | [correo retirado] | [nombre retirado] | [retirado] | [retirado] | Social Media | 08-03 | ⚠️ **LEAD REAL — asignar** (3 días en lifecycle `lead`, nunca llegó a MQL) |
 | 240091978361 | emilio+ar3@agendapro.com | Emilio Latorre | barbería | 3-5 | Direct | 08-05 | 🧪 Prueba |
 | 240300389385 | *(email sin sincronizar en DWH)* | — | barbería | 6-15 | Direct | 08-06 | ⏳ Creado hoy — ventana normal de asignación |
 
@@ -58,6 +58,8 @@ Nota: acá no aparece rubro "otro" porque el universo del tablero ya lo excluye.
 2. **Otros LATAM** (42 sin owner el 1–5 ago) no rutea al equipo ISR core.
 3. El **incidente real del workflow** (cambio del viernes 31-jul, 164 leads sin asignar el 03-ago) fue revertido por Alex el mismo día y los leads se reasignaron — el snapshot del Evidence aún lo tenía fotografiado.
 
-**Desasignación real de agosto en MX/CL/AR/CO: 1 lead (Meli Rosales, AR).**
+**Desasignación real de agosto en MX/CL/AR/CO: 1 lead (un prospecto de AR).**
 
-HubSpot: https://app.hubspot.com/contacts/2356021/record/0-1/239543610993/
+HubSpot: [enlace al contacto retirado]
+
+> Tratada el 2026-12-18 por sensibilidad (AGENTS.md § 10): se retiraron datos de personas. La versión anterior queda en el historial y en los respaldos locales.

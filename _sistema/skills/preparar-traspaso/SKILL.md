@@ -18,7 +18,7 @@ Dejar el trabajo del ejecutor en una nota única, verificable y autocontenida qu
 
 ## Procedimiento
 1. Lee el protocolo y `AGENTS.md` § 10 (clasificación).
-2. **Crea el id**: `TR-AAAAMMDD-HHMM-<AG>` con la hora actual de Chile y tu código (`CL` o `GK`). Si ya existe un archivo con ese id, suma un minuto.
+2. **Crea el id**: `TR-AAAAMMDD-HHMMSS-<AG>-<xxxx>`: hora actual de Chile con segundos, tu código (`CL` o `GK`) y 4 caracteres hexadecimales al azar (en Claude Code: `python3 -c "import secrets;print(secrets.token_hex(2))"`). **Antes de crear la nota, comprueba que el id no exista** en `_sistema/traspasos/`; si existe, genera otro sufijo.
 3. **Crea la nota** con `_sistema/plantillas/Traspaso.md` en `_sistema/traspasos/TR-… <tema corto>.md`: `proyecto` (enlace al hub si existe), `modo`, `ejecutor`, `supervisor`, `estado: en-revision`, `ronda: 1`, `decision_joaquin: pendiente`, `relacionado` (modos 3 y 4).
 4. **Llena las secciones**: Objetivo, Fuentes (con fecha de corte), Supuestos, Resultado (conclusión primero), Evidencias (cómo reproducir cada cifra), Observaciones y Conocimiento a conservar.
 5. **Verifica las evidencias**: cada cifra tiene fuente y fecha de corte; lo que no pudiste comprobar dice «no verificado».
@@ -49,4 +49,4 @@ Dejar el trabajo del ejecutor en una nota única, verificable y autocontenida qu
 
 ## Por plataforma
 - **Claude Code / Cowork**: crea la nota en la bóveda (Code: `/Users/joaquinherreracabrejos/Vault-Obsidian/_sistema/traspasos/`; Cowork: bajo `~/mnt/`). Código `CL`.
-- **Grok Bot**: entrega el texto completo en el formato de la plantilla, con código `GK`. Joaquín se lo pasa a Claude, que lo guarda sin editarlo.
+- **Grok Bot**: entrega el texto completo en el formato de la plantilla, con código `GK` y su propio sufijo al azar. Joaquín se lo pasa a Claude, que comprueba que el id no exista y lo guarda sin editarlo (si existiera, pide a Grok un sufijo nuevo).

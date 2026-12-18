@@ -93,3 +93,12 @@ Es donde Odoo registra hoy la factura (AgendaPro Inc):
 - **Plazo:** el cierre automático de períodos corre el día 3 de cada mes a las 9:50. Si el asiento se registra después, hay que desbloquear el mes.
 - **Quién lo prepara:** la skill `prepare-ai-api-costs-reclass` (`~/.claude/skills/`, nivel usuario), la segunda parte después de `update-ai-api-costs`. Agrega el mes a la planilla «API Keys Costs 2026», la alinea con Odoo y deja en borrador el DM a [[Nicolás Astudillo]]. Necesita los conectores de claude.ai (Google Sheets, Slack y DWH) y leer `~/Documents/GitHub/mcp-odoo-agendapro` (su `.venv` y su `.env`); por eso conviene abrir la sesión en `~/Documents/GitHub`. No necesita el repo dbt, porque el mes sale de `finance.ai_api_key_usage_monthly`. Odoo es solo lectura y Slack, solo borradores.
 - **Desde la corrida de noviembre,** la columna del mes de la planilla se calcula sobre la pestaña «Registro DWH» con SUMPRODUCT+EXACT, porque SUMIFS no distingue «Default project» de «Default Project» (sumaba 122,70 dos veces).
+
+## 2026-11-20 · El registro pasa a seed versionado (consolidado el 2026-12-18)
+- Desde el 20-nov-2026, `finance.ai_api_key_usage_monthly` es un seed de dbt en la rama base de Redshift (agendapro-dbt PR 520). Cubre ene–oct 2026, con 337 filas al merge, y es idéntico fila a fila a la tabla que ya estaba en el DWH. Antes se cargaba a mano desde la rama del PR 407.
+- **El PR 407 se cerró sin merge.** La skill `update-ai-api-costs` llegó a la base con el PR 520, sin cambios de procedimiento, y la ruta del recuadro del inicio sigue valiendo. El `fuente:` de esta nota (PR #407) queda como referencia histórica.
+- La carga mensual sigue siendo manual: `dbt build -s ai_api_key_usage_monthly --target redshift`. Escribe en Redshift, así que necesita el OK de Joaquín. Los flujos programados no corren `dbt seed`.
+- PII: `api_key_name` y `team` llevan `pii: true` (`pii_tipo: nombre`). `api_key_id` no es PII, porque es el identificador de la consola, no el secreto. Hay espejo `_sin_pii`.
+- Al 20-nov, la cadena `company_margin_*` seguía leyendo el seed antiguo `ai_costs_manual_monthly`. Por eso se mantuvo.
+
+Fuente: [[PR 520 — add AI API key registry seed (Jan-Oct 2026)]]

@@ -75,6 +75,8 @@ Filtros comunes B2B3 en warehouse (resumen):
 
 - Fuente: `dwh.merchants_segments` + primer pago en `dwh.mrr`.
 - **ACTUAL** = `SUM(plan_quantity)` por país (licencias / cantidad de plan en el cierre).
+- 2026-12-18 · Frescura del ACTUAL: la carga de Chargebee al DWH corre una sola vez al día, a las 05:00 Chile (08:00 UTC), y después dbt recalcula `merchants_segments`. Los cierres de hoy recién aparecen a la mañana siguiente, así que un MTD sin cierres del día no es una falla. Ejemplo del 17-sep-2026: el DWH mostraba 3 cierres (0 B2B3) y Chargebee 12 (7 B2B3). `start_date_pago_mx` es la misma fecha que `start_date_pago` en hora de México, y es la correcta para contar cierres por día de negocio. Para ver los cierres del mismo día haría falta una segunda sincronización; el dueño del proceso es Israel (DWH). Horario vigente al 17-sep-2026. Fuente: [[Slack — Carga de Chargebee al DWH corre una vez al día (05:00 Chile)]]
+
 
 ### 4.3 New MRR — dos cifras en UI
 

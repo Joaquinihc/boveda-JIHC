@@ -20,6 +20,8 @@ estado_al: 2026-12-14
 - 2026-09-30 · PR 414 de dbt: `bookings_count_demand`, sin las reservas importadas de otro software. El PR 415 (abierto al 7-oct) lo usa en `int_company_booking_cohorts` e `int_company_activation_status`.
 - Estado al 2026-10-07: conviven tres definiciones de "activado" (Evidence, reportes dbt de velocity e `int_company_activation_status`). El detalle está en [[Activación — fuentes y definiciones vigentes]].
 - Estado al 2026-10-08: con la del directorio de CX (@M4: cuentas, cobros, meses 0 a 4) son cuatro. CX tiene además su activación de onboarding y comisiones (umbral por nicho y tamaño + 2 ciclos) y su graduación.
+- 2026-12-18 · Efecto del PR 772 de Evidence (29-sep-2026; abierto a esa fecha): con el universo New Merchants, Activation → Retention bajó de 60,8 % a 47,3 %. La razón es que entraron 4.501 empresas que pagaron y nunca reservaron; el 61 % son B2C de Colombia, del lote de fraude de USD 1. El PR re-expresa meses ya presentados en la lámina 2.3c del board book. Las cifras de Activation Velocity por cohorte y los permalinks están en la nota de origen. Fuente: [[Slack — Activation Velocity y tableros de activación con universo New Merchants (PR 769 y 772)]]
+
 
 ## Tablero (Notion)
 - [Activación v2: 20 reservas por prestador (B2B3)](https://app.notion.com/p/431ab34c233b8125afa5fdec5d1d3140) · In progress

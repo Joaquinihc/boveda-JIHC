@@ -11,7 +11,7 @@ metricas: ["[[Total Merchants (EOM stock)]]"]
 
 **Pregunta**: ¿Cómo llegó Julio Guzmán a 19.265 comercios a fin de agosto-26 en su gráfico «Total de comercios sube y CAC cae en agosto-26» (comercios EOM + CAC, Informasayuno 70, ~10-sep-2026)? Evidence da otra cifra.
 
-> Borrador desde Claude Code (agendapro-dashboards-evidence, 15-oct-2026). Queda en Inbox hasta que Joaquín decida si va como análisis definitivo.
+> **Estado de validación**: conclusiones **no validadas** por Joaquín como definitivas. Borrador de Claude Code (agendapro-dashboards-evidence, 15-oct-2026) guardado como análisis Ad hoc el 18-dic-2026 por decisión de Joaquín (E11). Sirve como referencia del método; no es una cifra oficial.
 
 ## Conclusión
 > Corte: Redshift al 15-oct-2026.

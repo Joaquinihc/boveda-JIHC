@@ -6,8 +6,8 @@ Desde el 26-nov-2026 el tablero de tareas vive en Notion (FP&A Priorities) y lo 
 
 | Tarea | Frecuencia (hora Chile) | Archivo | Escribe en |
 |---|---|---|---|
-| Reuniones → vault | mar y vie 09:40 | `Tarea — Reuniones (martes y viernes).md` | `Reuniones/` (v5: no escribe en `Tareas/` ni en Notion) |
-| Mantenimiento | día 1 10:00 | `Tarea — Mantenimiento (mensual).md` | `Inbox/`, `Journal/Resumen` (solo reporta) |
+| Reuniones → vault | mar y vie 09:40 | `Tarea — Reuniones (martes y viernes).md` | `Reuniones/` (v6: no escribe en `Tareas/` ni en Notion; omite reuniones confidenciales de personas) |
+| Mantenimiento | día 1 10:00 | `Tarea — Mantenimiento (mensual).md` | `Inbox/`, `Journal/Resumen` (solo reporta; v4.1: sin información confidencial de personas) |
 
 Retiradas el 26-nov-2026 (tareas programadas desactivadas, no borradas; sus archivos quedan como historia con un aviso al inicio): Sync Notion ↔ Tareas, Monitor, PRs (viernes) y Slack (viernes).
 

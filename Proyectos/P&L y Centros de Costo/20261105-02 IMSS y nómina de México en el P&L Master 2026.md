@@ -70,10 +70,10 @@ Parte del costo pasó de ISR a Sales, y además el total bajó. La baja son fini
 ### Finiquitos de mayo (agregados el 6-nov)
 En Odoo (consulta del 6-nov, XML-RPC), mayo tiene tres asientos de finiquitos en G1108, todos creados después del cierre:
 - **SLR/2026/05/0002** «Centraliza finiquitos 2026-05»: 167.391,68 MXN (Indemnización 90 días 141.810,30 y Prima de antigüedad 25.581,38). Se creó el 1-sep a las 18:48, 44 minutos antes que el SLR/2026/07/0003. Es la baja de julio; los 0,61 MXN de diferencia vienen del redondeo de la nómina original en el Master.
-- **SLR/2026/05/0003**, finiquito de Stephanie Padilla: 73.948,00 MXN (2-oct).
-- **SLR/2026/05/0004**, finiquito de Mauricio López, «complemento SLR/2026/05/0002»: 30.800,29 MXN (2-oct).
+- **SLR/2026/05/0003**, finiquito de una persona: [monto individual retirado] (2-oct).
+- **SLR/2026/05/0004**, finiquito de otra persona, «complemento SLR/2026/05/0002»: [monto individual retirado] (2-oct).
 
-En el Master, Padilla y López figuraban solo con su sueldo mensual de enero a mayo, y no había filas de finiquito entre enero y junio. Con el OK de Joaquín, el 6-nov se agregaron 5 filas en mayo (Financials DB 25023–25027; Mexico / Mexico / G1108; respaldo previo en Drive, 1T6n1CrvXLk89s81HzO6WGgGiRrtTJqZHTVtDmi9cxqI):
+En el Master, esas dos personas figuraban solo con su sueldo mensual de enero a mayo, y no había filas de finiquito entre enero y junio. Con el OK de Joaquín, el 6-nov se agregaron 5 filas en mayo (Financials DB 25023–25027; Mexico / Mexico / G1108; respaldo previo en Drive, 1T6n1CrvXLk89s81HzO6WGgGiRrtTJqZHTVtDmi9cxqI):
 
 | Detail | MXN |
 |---|---:|
@@ -97,3 +97,5 @@ P&L (current FX), mayo: EBITDA de (181.421) a (197.141) y Net income de (136.860
 - Marketing de julio difiere de Odoo en 1.383 MXN (≈79 USD). No se ajustó.
 - G4009 está en Mappings como «G4009 - Other taxes», en la categoría Taxes. Por eso el ISN mueve el Net income y no el EBITDA.
 - La nómina de enero a mayo del Master se armó por persona y no se tocó, salvo el CEAV duplicado y los finiquitos de mayo. Odoo rehízo completas la nómina de abril (SLR/2026/04/0001, 21-sep) y la de mayo (SLR/2026/05/0001, 1-sep). Solo se comparó Sales e ISR (G1100, G1107 y G1108 del Master contra G1100, G1108 y G1128 de Odoo): abril difiere ≈8 mil MXN, y mayo ≈3 mil después de agregar los finiquitos. El resto de las áreas de enero a mayo no se comparó.
+
+> Tratada el 2026-12-18 por sensibilidad (AGENTS.md § 10): se retiraron datos de personas. La versión anterior queda en el historial y en los respaldos locales.
