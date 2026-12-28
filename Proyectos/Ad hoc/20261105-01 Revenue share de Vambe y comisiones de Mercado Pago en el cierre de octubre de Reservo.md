@@ -81,3 +81,21 @@ Confirma los dos casos que describió Pablo Saintard: venta Reservo más revenue
 - El archivo que Sebastián Cruzat actualizó el 9-nov («Query Vambe - Reservo (Septiembre 2026)», carpeta «Vambe pagos») trae los clientes activos al **01-10**: 102 clientes, planes por 71.927 USD. 25 % × 71.927 = 17.981,75 USD con IVA, igual al centavo que la factura 129780 de **septiembre**. Confirma la regla: la foto al 01-MM es la factura del mes anterior.
 - La factura de octubre sale de la foto al 01-11, que Sebastián calcula cerca del 15 (hilo de #data-reservo del 5-nov).
 - El archivo «Reservo <> Vambe - Reservo (Septiembre 2026)» (Matías, 9-nov) es la misma lista con «Discount 30 %» y «Monto Prisma» = 70 % del plan. Parece un escenario de paso a Prisma con descuento, no el revenue share: no sirve para el P&L.
+
+## Actualización 2026-12-28 · Noviembre: el cierre real de Vambe reemplaza la estimación
+- **Qué pasó.** Noviembre se cerró el 1-dic con una estimación de FP&A (octubre arrastrado, menos las 11 cuentas que pasaron a Prisma), porque el archivo de Vambe llega a mediados del mes siguiente. El cierre real se cargó el 23-dic en `finance.vambe__clientes_mes`: 92 clientes, 90 activos al 30-11 y 63.269 USD de planes activos (la estimación tenía 104 filas, 93 activas y 68.429 USD). Después se recalcularon `stg_vambe__clientes_mes`, `stg_vambe__clientes_agendas` y `reservo_mrr_ai` en dbt.
+- **Efecto** (`reservo.mrr_ai`, consulta del 28-dic): Vambe de noviembre pasa de 13.488 a 12.404 USD (−1,1 mil, −8 %) y de 86 a 83 cadenas. Octubre, como referencia: 15.670 USD y 98 cadenas.
+- **Decisión de [[Pablo Lucero]] (28-dic):** corregir noviembre en la P&L Master y en la planilla de conciliación, sin reenviar el Flash que ya se mandó a inversionistas con la estimación.
+- **Celdas cambiadas el 28-dic** (moneda local; Argentina 995.565,35 ARS y USA 0 quedan igual):
+
+| País | Antes | Ahora | Master, Financials DB col. E | Conciliación, hoja Reservo |
+|---|---|---|---|---|
+| Chile (CLP) | 11.611.096,46 | 10.637.994,50 | fila 26182 | S4 |
+| Colombia (COP) | 249.176,97 | 248.611,67 | fila 26183 | T4 |
+| México (MXN) | 21.699,93 | 19.078,10 | fila 26184 | U4 |
+
+Con eso, la IA de Reservo de noviembre en la conciliación (Vambe más Prisma) queda en 17.591 USD y el consolidado anualizado en 16,89 M USD.
+
+- **Moneda.** Desde noviembre, Vambe se reparte por la moneda del cliente (suma de `mrr_vambe` por `currency_code` en `reservo.mrr_ai`), no va 100 % en CLP como en octubre (S3).
+- **Diciembre se repite.** Vambe le factura a Reservo a mediados del mes siguiente, así que cada cierre parte con una estimación. El contrato con Vambe se cortó en diciembre: diciembre se cierra estimando con el registro de noviembre y se corrige a mediados de enero, cuando llegue la factura; debería ser la última vez. Abierto: si el corte fue a mitad de mes, prorratear la estimación por días de servicio. Joaquín se lo avisó a Pablo el 28-dic.
+- Scripts: `_analisis/2026-11-reservo-vambe-monto/18_reemplazo_noviembre_cierre_vambe.sql` y `18b_aplicar_cierre_vambe_noviembre.py`. Cómo repetirlo: [[reservo_ext y stg_reservo — tablas, llaves y horarios de carga]].

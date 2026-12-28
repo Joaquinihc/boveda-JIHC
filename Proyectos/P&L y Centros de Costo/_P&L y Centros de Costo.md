@@ -46,11 +46,12 @@ estado_al: 2026-12-09
 - 2026-12-09 · GeoPagos: la propuesta es diferir el Hito 1 a 36 meses en G0018 y no provisionar las cuotas. Falta el OK de Pablo, y hay que actuar antes del 31-dic. Ver [[20261209-01 GeoPagos — cómo contabilizar el set-up (propuesta)]].
 - 2026-12-18 · Decisión del 26-oct-2026: los gastos de eventos de marketing de México (evento Dermocosmética CDMX, cerrado en septiembre) van a **G1009 Marketing other expenses**, dentro del CAC. Estaban en G1006 Google Ads, donde contaminaban la pauta de Google. Llegaron ahí porque 601.61.003 «Publicidad y Propaganda», que mapea a G1006, es la única cuenta de marketing del plan de México; antes estaban en G4006 Eventos Corporativos (Corporate Costs). La reclasificación se hizo en Odoo y en la Master el 26-oct (anotada en `_sistema/registro/2026-10.md`). Quedó sin usar la alternativa de abrir una cuenta propia de eventos de marketing en el plan de México. Fuente: [[Slack — Eventos de México salen de Google Ads y pasan a Marketing other expenses (CAC)]]
 - 2026-12-18 · Decisión del 29-sep-2026 ([[Pablo Lucero]]): el reporte P&L by verticals de Evidence sigue mostrando los sueldos. Se habían quitado por un acuerdo anterior, el PR 752 los volvió a agregar y Pablo resolvió dejarlos. Fuente: [[Slack — P&L by verticals mantiene los sueldos (PR 752)]]
+- 2026-12-28 · Vambe de Reservo: cuando la factura real de Vambe llega después del cierre, se corrige el mes cerrado en la Master y en la planilla de conciliación, sin reenviar el Flash (decisión de [[Pablo Lucero]], 28-dic). Noviembre bajó de 13,5 a 12,4 mil USD. Diciembre se cierra estimado con el registro de noviembre y se corrige a mediados de enero. Ver [[20261105-01 Revenue share de Vambe y comisiones de Mercado Pago en el cierre de octubre de Reservo]].
 
 
 
 ## Tablero (Notion)
-- [Cierre de mes noviembre](https://app.notion.com/p/424ab34c233b8128bb92d968c8b00fcd) · In progress
+- [Cierre de mes noviembre](https://app.notion.com/p/424ab34c233b8128bb92d968c8b00fcd) · Done (15-dic)
 - [Pisar el P&L costos de API Keys, distribuir entre equipos](https://app.notion.com/p/3d6ab34c233b801599b2fcb1a686c710) · In progress
 - [Agregar P&L verticales a Board Book](https://app.notion.com/p/39dab34c233b80629d2de60f8c9ef019) · Blocked
 - [Costos de adquisición para Marketing (dwh_finance.acquisition_costs)](https://app.notion.com/p/428ab34c233b813880d7f397d9d4e1eb) · Done (2-dic; antes T-128; tabla en producción, migrar el dashboard le toca a Carlos)
